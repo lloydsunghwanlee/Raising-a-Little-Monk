@@ -30,7 +30,7 @@
   --on-accent:#1E1512; --shadow:0 2px 0 rgba(0,0,0,.4); color-scheme:dark}
 html,body{height:100%;overflow:hidden;margin:0}
 [hidden]{display:none!important}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5;
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:.875rem;line-height:1.5;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box}
 *,*::before,*::after{box-sizing:border-box}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -288,6 +288,48 @@ body.onSan #toast{bottom:150px}
 html[lang=en] .day b{white-space:normal;font-size:.6rem;line-height:1.05;overflow-wrap:anywhere}
 .langsw{display:flex;justify-content:center;gap:6px;margin:10px auto 0}
 .langsw button{font:inherit;font-size:.85rem;padding:5px 12px;border-radius:999px;border:2px solid #C9B6A6;background:#FFF8EE;color:#6B4F3A;cursor:pointer}
+/* 설정: 글자 크게 · 움직임 줄이기 · 큰 누름 영역 */
+html.big{font-size:18px}
+html.calm *,html.calm *::before,html.calm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+html.calm .fx{display:none}
+.gear,.hot{position:relative}
+.gear::after,.hot::before{content:"";position:absolute;inset:-8px;border-radius:50%}
+.choices button .st{float:right;font-family:var(--f-display);color:var(--accent)}
+.fcast{border:1px dashed var(--line);border-radius:12px;padding:6px 10px;display:grid;gap:4px;background:var(--card2)}
+.fcast .sec{margin:0}
+.fcast .chips span{background:var(--card)}
+.tipc{display:flex;gap:8px;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--gold) 16%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:12px;padding:6px 10px;font-size:.84rem}
+.tipc .x{flex:none}
+.ghl{animation:ghl 1.3s ease-out infinite!important;outline:3px solid #F2B33D;outline-offset:2px}
+.ghl:not(.hot):not(.npc):not(.dots){position:relative}
+.ghl::after{content:"👇";position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font-size:20px;line-height:1;pointer-events:none;z-index:20;animation:garrow .7s ease-in-out infinite alternate;inset:auto;border-radius:0}
+.dots.ghl{border-radius:999px;padding:3px 5px}
+@keyframes ghl{0%{box-shadow:0 0 0 0 rgba(242,179,61,.85)}100%{box-shadow:0 0 0 12px rgba(242,179,61,0)}}
+@keyframes garrow{from{transform:translate(-50%,-2px)}to{transform:translate(-50%,-10px)}}
+html.calm .ghl::after{animation:none}
+.quest .gskip{border:0;background:none;color:var(--muted);font-size:.74rem;padding:0 2px;text-decoration:underline;flex:none}
+/* 보상 연출 */
+.rwd{position:absolute;inset:0;z-index:7;display:grid;place-items:center;align-content:center;gap:10px;overflow:hidden;background:radial-gradient(circle at 50% 55%,var(--rc) 0,rgba(30,20,16,.55) 70%)}
+.rwd.rwc{--rc:rgba(200,205,210,.75)}.rwd.rwu{--rc:rgba(108,203,146,.8)}.rwd.rwr{--rc:rgba(110,160,240,.85)}.rwd.rwl{--rc:rgba(255,210,90,.95)}
+.rwd .rays{position:absolute;left:50%;top:55%;width:180%;aspect-ratio:1;transform:translate(-50%,-50%);background:repeating-conic-gradient(rgba(255,255,255,.28) 0 8deg,transparent 8deg 22deg);animation:rays 9s linear infinite;-webkit-mask:radial-gradient(circle,#000 20%,transparent 62%);mask:radial-gradient(circle,#000 20%,transparent 62%)}
+.rwd.rwc .rays{opacity:.35}
+.rwt{position:relative;font-family:var(--f-display);font-size:1.35rem;color:#fff;text-shadow:0 2px 0 rgba(60,30,20,.6),0 0 12px rgba(0,0,0,.3);animation:stamp .45s ease-out both;text-align:center;padding:0 10px}
+.rwc{position:relative;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:0 10px}
+.rcard{width:96px;background:#FFFDF8;color:#3F2E28;border-radius:14px;border:3px solid var(--g-c);padding:8px 6px;display:grid;justify-items:center;gap:3px;text-align:center;font-size:.8rem;animation:cardin .5s cubic-bezier(.2,1.6,.4,1) both;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.rcard .ri{font-size:2.2rem;line-height:1.1;height:2.6rem;display:grid;place-items:center}.rcard .ri img{height:100%;width:auto}
+.rcard b{font-family:var(--f-display);font-weight:400;font-size:.86rem;line-height:1.2}
+.rcard.gu{border-color:var(--g-u)}.rcard.gr{border-color:var(--g-r);box-shadow:0 0 18px rgba(110,160,240,.8)}.rcard.gl{border-color:var(--g-l);box-shadow:0 0 24px rgba(255,200,60,.95);animation:cardin .5s cubic-bezier(.2,1.6,.4,1) both,glow 1.2s ease-in-out .8s infinite alternate}
+@keyframes cardin{0%{transform:scale(.2) rotate(-12deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes rays{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes glow{to{box-shadow:0 0 36px rgba(255,220,90,1)}}
+/* 능력치 칩이 톡톡 튀어나와요 · 대성공엔 폴짝, 실패엔 휘청 */
+.box .chips span{animation:chipin .35s ease-out both}
+.box .chips span:nth-child(2){animation-delay:.07s}.box .chips span:nth-child(3){animation-delay:.14s}.box .chips span:nth-child(4){animation-delay:.21s}.box .chips span:nth-child(5){animation-delay:.28s}.box .chips span:nth-child(n+6){animation-delay:.35s}
+@keyframes chipin{0%{transform:translateY(6px) scale(.7);opacity:0}70%{transform:translateY(-2px) scale(1.08)}100%{transform:none;opacity:1}}
+.scene .actor.hopg img{animation:hop .5s ease-out 2}
+.scene .actor.wobf img{animation:wob .35s ease-in-out 3}
+.howto h3{font-size:1rem;margin:6px 0 2px}
+.howto p{margin:0 0 4px;font-size:.86rem;line-height:1.5}
 .langsw button[aria-pressed="true"]{background:#6B4F3A;color:#FFF8EE;border-color:#6B4F3A}
 </style>
 </head><body>
@@ -1525,7 +1567,7 @@ const EN={
 "산사의 첫날": "First Day at the Temple",
 "\"오늘부터 여기가 네 집이다. 울어도 괜찮다. 대신 밥은 꼭 먹자꾸나.\"": "\"From today, this is your home. It's okay to cry. But you must eat your meals.\"",
 "도움말": "Help",
-"· 📅 일정표에서 한 주 7일의 할 일을 정해요. 일정마다 수행·노동·관계·자유가 자라요.\n· 방의 침대·책상·창가·옷장·고양이를 눌러 보세요. 동자승을 쓰다듬고, 볼을 콕, 배를 간질이고, 끌어서 옮길 수도 있어요.\n· 옆으로 넘기거나 문을 누르면 절 마을로 나가요. 사람들과 친해지면 이야기가 열려요.\n· 왼쪽 위 얼굴을 두 번 누르면 상태를 볼 수 있어요.": "· 📅 Plan the 7 days of the week in the Schedule. Each activity grows Practice, Work, Bonds or Freedom.\n· Tap the bed, desk, window, wardrobe and cat in the room. You can pat the little monk, boop their cheek, tickle their tummy, and drag them around.\n· Swipe sideways or tap the door to go out to the temple village. Get close to people to unlock their stories.\n· Double-tap the face at the top left to see their status.",
+"· 📅 일정표에서 한 주 7일의 할 일을 정해요. 일정마다 수행·노동·관계·자유가 자라요.\n· 방의 침대·책상·창가·옷장·고양이를 눌러 보세요. 동자승을 쓰다듬고, 볼을 콕, 배를 간질이고, 끌어서 옮길 수도 있어요.\n· 옆으로 넘기거나 문을 누르면 절 마을로 나가요. 사람들과 친해지면 이야기가 열려요.\n· 왼쪽 위 얼굴을 두 번 누르면 상태를 볼 수 있어요.\n· ⚙ 설정에서 게임 방법을 다시 보고, 글자 크기와 넘김 방식도 바꿀 수 있어요.": "· 📅 Plan the 7 days of the week in the Schedule. Each activity grows Practice, Work, Bonds or Freedom.\n· Tap the bed, desk, window, wardrobe and cat in the room. You can pat the little monk, boop their cheek, tickle their tummy, and drag them around.\n· Swipe sideways or tap the door to go out to the temple village. Get close to people to unlock their stories.\n· Double-tap the face at the top left to see their status.\n· In ⚙ Settings you can reread How to Play and change text size and how scenes advance.",
 "시작!": "Start!",
 "산사에서의 첫날. 엄마가 손수건을 주고 떠났어요.": "First day at the mountain temple. Mom left a handkerchief and went away.",
 "{0} 냠냠 · {1}": "{0} yum · {1}",
@@ -1613,7 +1655,46 @@ const EN={
 "설정": "Settings",
 "동자승의 방": "The Little Monk's Room",
 "절 마을": "Temple Village",
-"산사 마당 (함께 놀기)": "Temple Courtyard (play together)"
+"산사 마당 (함께 놀기)": "Temple Courtyard (play together)",
+"아래 「일정표」를 눌러 보세요": "Tap \"Schedule\" below",
+"요일을 고르고 할 일을 하나 바꿔 보세요": "Pick a day and change one activity",
+"「▶ 한 주 시작」을 눌러 한 주를 보내요": "Press \"▶ Start the Week\" to live out a week",
+"「공양」에서 밥이나 간식을 챙겨 주세요": "Give them a meal or snack in \"Meals\"",
+"방의 침대·창가·책상을 눌러 보세요": "Tap the bed, window or desk in the room",
+"「탐험」을 한 번 다녀와요": "Go on one trip in \"Explore\"",
+"옆으로 넘겨 마을 사람과 이야기해 보세요": "Swipe sideways and talk to someone in the village",
+"🎉 길잡이 끝! 이제 마음껏 키워 보세요. 엽전 +{0}": "🎉 Guide complete! Now raise them your way. Coins +{0}",
+"✔ 길잡이 {0}/{1} 완료! 엽전 +{2}": "✔ Guide {0}/{1} done! Coins +{2}",
+"길잡이 {0}/{1}": "Guide {0}/{1}",
+"득템!": "Got it!",
+"반짝! 희귀한 걸 찾았어요!": "Sparkle! Found something uncommon!",
+"우와! 레어 물건이에요!": "Wow! A rare find!",
+"✨ 전설의 물건! ✨": "✨ A legendary treasure! ✨",
+"주머니에 쏙! 오늘도 알찬 하루예요.": "Into the pocket it goes! What a full day.",
+"이건 내 보물 상자에 넣어야지!": "This is going in my treasure box!",
+"눈이 반짝반짝! 큰스님께 자랑해야지.": "Eyes all sparkly! I have to show the Head Monk.",
+"보리한테 보여 주면 깜짝 놀라겠다!": "Bori is going to be so surprised!",
+"심장이 콩닥콩닥… 이건 진짜 보물이에요!": "My heart is pounding… this is real treasure!",
+"손바닥 위에서 빛이 나요! 꿈인가 봐요.": "It's glowing in my palm! Am I dreaming?",
+"어, 어, 어?! 손이 떨려서 놓칠 뻔했어요!!": "Wh-wh-what?! My hands shook so much I almost dropped it!!",
+"산신령님이 주신 걸까요?! 두 손으로 꼭 쥐었어요.": "Did the mountain spirit give me this?! I'm holding it tight with both hands.",
+"가방에 넣기": "Put in bag",
+"건너뛰기": "Skip",
+"<div class=\"tipc\"><span>💡 {0}<\/span><button class=\"x\" data-tipok=\"{1}\">알겠어요<\/button><\/div>": "<div class=\"tipc\"><span>💡 {0}<\/span><button class=\"x\" data-tipok=\"{1}\">Got it<\/button><\/div>",
+"켜짐": "On",
+"꺼짐": "Off",
+"피로가 너무 쌓여요. 낮잠을 넣으면 좋아요.": "Fatigue will pile up too much. Adding a nap would help.",
+"주 후반에 배가 고파져요. 공양을 챙겨 주세요.": "They'll get hungry later in the week. Remember to feed them.",
+"잠이 모자라요. 새벽 예불을 줄이거나 낮잠을 넣어 주세요.": "Not enough sleep. Cut back on Dawn Chanting or add a nap.",
+"이대로면 앓아누울 수 있어요.": "At this rate they could fall ill.",
+"<div class=\"fcast\"><p class=\"sec\">🔮 이 일정대로라면 주말에는 (예상)<\/p><div class=\"chips\">{0}<\/div><p class=\"hint\" style=\"{1}\">{2}<\/p><\/div>": "<div class=\"fcast\"><p class=\"sec\">🔮 By the weekend, with this schedule (forecast)<\/p><div class=\"chips\">{0}<\/div><p class=\"hint\" style=\"{1}\">{2}<\/p><\/div>",
+"무리 없는 일정이에요. 👍 대성공·실패와 사건에 따라 조금 달라져요.": "A comfortable schedule. 👍 Great successes, failures and events can change it a little.",
+"탐험은 하루에 두 번 갈 수 있어요. 한 번 깬 단계는 다음부터 빠르게 자동으로 다녀와요.": "You can explore twice a day. Stages you've cleared are done quickly and automatically next time.",
+"착한 밥은 채소로, 간식은 엽전으로 먹어요. 배부름이 낮으면 체력이 떨어져요.": "Wholesome meals use vegetables; snacks cost coins. Low fullness wears down health.",
+"탐험에서 얻은 물건은 마을 사람에게 선물하거나 사건에서 쓸 수 있어요.": "Things found while exploring can be given to villagers or used in events.",
+"장부에서 자란 모습, 인연, 엄마의 단서, 엔딩 도감을 볼 수 있어요.": "The ledger shows growth, bonds, clues about Mom and the ending collection.",
+"<h2>⚙ 설정<\/h2><div class=\"choices\"><button id=\"howto\">📖 게임 방법 보기<small>일정·상태·공양·탐험·마을을 다시 읽어요<\/small><\/button><button id=\"snd\">🔔 소리<span class=\"st\">{0}<\/span><\/button><button id=\"oBig\">🔠 글자 크게<span class=\"st\">{1}<\/span><small>작은 글씨를 키워요<\/small><\/button><button id=\"oCalm\">🍃 움직임 줄이기<span class=\"st\">{2}<\/span><small>흔들림·떨어지는 꽃잎을 멈춰요<\/small><\/button><button id=\"oMan\">👆 직접 눌러 넘기기<span class=\"st\">{3}<\/span><small>한 주 연출이 저절로 넘어가지 않아요. 천천히 읽을 수 있어요<\/small><\/button><button id=\"restart\">처음부터 새로 시작<\/button><\/div>{4}": "<h2>⚙ Settings<\/h2><div class=\"choices\"><button id=\"howto\">📖 How to Play<small>Reread schedule, status, meals, exploring and village<\/small><\/button><button id=\"snd\">🔔 Sound<span class=\"st\">{0}<\/span><\/button><button id=\"oBig\">🔠 Larger text<span class=\"st\">{1}<\/span><small>Makes small text bigger<\/small><\/button><button id=\"oCalm\">🍃 Reduce motion<span class=\"st\">{2}<\/span><small>Stops bobbing and falling petals<\/small><\/button><button id=\"oMan\">👆 Tap to advance<span class=\"st\">{3}<\/span><small>Week scenes won't move on by themselves, so you can read at your own pace<\/small><\/button><button id=\"restart\">Start over from the beginning<\/button><\/div>{4}",
+"<h2>📖 게임 방법<\/h2><div class=\"howto\"><h3>📅 일정표<\/h3><p>요일을 누르고 할 일을 골라 한 주 7일을 채운 뒤 「한 주 시작」을 눌러요. 일정마다 수행·노동·관계·자유가 자라고, 아래 예상 칸에서 주말 컨디션을 미리 볼 수 있어요.<\/p><h3>💗 상태<\/h3><p>배부름·수면·피로·기분이 나빠지면 체력이 떨어지고 앓아누워요. 왼쪽 위 얼굴을 두 번 누르면 자세히 보여요.<\/p><h3>🍚 공양<\/h3><p>채소로 만드는 착한 밥은 몸에 좋고, 엽전으로 사는 간식은 기분이 좋아지지만 통통해져요.<\/p><h3>🧭 탐험<\/h3><p>하루에 두 번, 50단계를 차례로 열어요. 물건을 얻어 선물하거나 사건에서 써요.<\/p><h3>🏡 방과 마을<\/h3><p>방의 침대·책상·창가·고양이는 한 주에 한 번씩 쓸 수 있어요. 옆으로 넘기면 마을이에요. 사람들과 친해지면 이야기와 엄마의 단서가 열려요.<\/p><h3>🪷 엔딩<\/h3><p>13살이 되면 자란 모습에 따라 성장 엔딩과 엄마 이야기 엔딩을 만나요. 한쪽만 키우면 버릇이 생기니 골고루 키워 보세요.<\/p><\/div>": "<h2>📖 How to Play<\/h2><div class=\"howto\"><h3>📅 Schedule<\/h3><p>Tap a day, pick an activity, fill all 7 days, then press \"Start the Week\". Each activity grows Practice, Work, Bonds or Freedom, and the forecast box shows how they'll feel by the weekend.<\/p><h3>💗 Status<\/h3><p>If fullness, sleep, fatigue or mood get bad, health drops and they fall ill. Double-tap the face at the top left for details.<\/p><h3>🍚 Meals<\/h3><p>Wholesome meals made from vegetables are good for the body. Snacks bought with coins lift the mood but make them chubby.<\/p><h3>🧭 Explore<\/h3><p>Twice a day, unlock 50 stages in order. Items you find can be gifts or used in events.<\/p><h3>🏡 Room and Village<\/h3><p>The bed, desk, window and cat in the room can each be used once a week. Swipe sideways for the village. Grow close to people to unlock stories and clues about Mom.<\/p><h3>🪷 Endings<\/h3><p>At 13 you'll meet a growth ending and a Mom story ending based on how they grew. Raising only one side creates habits, so try to grow them evenly.<\/p><\/div>"
 };
 function L(s,a){
   let t=s;
@@ -1658,6 +1739,12 @@ const SAVE='dongja-save-v3', GAL='dongja-endings-v3', SND='dongja-sound-v1', EXP
 function load(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 const FAST=location.hash==='#fast';
+/* 접근성 설정: 글자 크게 · 움직임 줄이기 · 연출 자동 넘김 (기기에 저장) */
+const OPTK='dongja-opts-v1';
+const OPT=Object.assign({big:false,calm:null,manual:false},load(OPTK)||{});
+function calmOn(){return OPT.calm===null?!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches):!!OPT.calm}
+function applyOpts(){const r=document.documentElement;r.classList.toggle('big',!!OPT.big);r.classList.toggle('calm',calmOn())}
+applyOpts();
 const WEEKS=112; // 6살 봄 ~ 12살 겨울 (1년 = 16주: 계절마다 4주)
 const DAYS=[L("월"),L("화"),L("수"),L("목"),L("금"),L("토"),L("일")];
 const SEASONS=['spring','summer','autumn','winter'];
@@ -2223,9 +2310,11 @@ function render(){
   $('#minis').innerHTML=[['🍚','full'],['🌙','sleep'],['⚡','tired'],['💗','mood']].map(([ic,k])=>{const v=k==='tired'?100-S[k]:S[k];return `<div class="mini" title="${COND[k]}">${ic}<div class="bar${v<30?' low':''}"><i style="width:${v}%"></i></div></div>`}).join('');
   renderQuest();renderTabs();renderRoom();renderVillage();
   if(UI.sheet)renderSheet();
+  guideMark();
 }
 function renderQuest(){
   const q=$('#quest');let h='';
+  if(guideOn()){q.hidden=false;q.innerHTML=guideQuest();return}
   if(si()===0&&wk()<=3)h=L("<span>🏮 <b>부처님 오신 날 준비</b> · 연등을 만들어요</span><b>{0}/5개</b>",[S.lan]);
   else if(S.week%3===2)h=L("<span>🚚 <b>채소 트럭</b>이 마을에 왔어요</span><b>마을로 →</b>");
   else if(S.week%16===9)h=L("<span>🎒 <b>방물장수</b>가 마을에 왔어요</span><b>마을로 →</b>");
@@ -2401,16 +2490,22 @@ function particles(){
 }
 function goPage(i){const p=$('#pages');p.scrollTo({left:i*p.clientWidth,behavior:FAST?'auto':'smooth'})}
 function toast(t,ms=2200){const e=$('#toast');e.textContent=t;delete e.dataset.off;clearTimeout(e._t);e._t=setTimeout(()=>e.dataset.off='',ms)}
+function sfx(k){if(!sound||UI.skip||UI.speed===0)return;const seq={great:[[660,.09],[880,.09],[1175,.16]],ok:[[660,.06],[880,.1]],fail:[[330,.12],[247,.22]],coin:[[1320,.05],[1760,.09]],up:[[523,.1],[659,.1],[784,.1],[1047,.22]],rc:[[784,.07],[1047,.12]],ru:[[659,.07],[880,.07],[1175,.16]],rr:[[523,.08],[659,.08],[784,.08],[1047,.08],[1319,.25]],rl:[[523,.07],[659,.07],[784,.07],[1047,.07],[1319,.07],[1568,.1],[2093,.35]]}[k];if(!seq)return;let t=0;for(const [f,d] of seq){setTimeout(()=>beep(f,d+.06),t*1000);t+=d}}
 function beep(f=660,d=.08){if(!sound)return;try{const a=beep.ac||(beep.ac=new (window.AudioContext||window.webkitAudioContext)());const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.type='triangle';g.gain.value=.05;g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+d);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+d)}catch(e){}}
 
 /* ================= 메뉴 창 ================= */
-function openSheet(k){UI.sheet=UI.sheet===k?null:k;$('#sheet').hidden=!UI.sheet;renderTabs();if(UI.sheet)renderSheet();setTimeout(()=>{if(S)placeVil(true)},30)}
+const TIPK='dongja-tips-v1';
+function tipText(k){return {explore:L("탐험은 하루에 두 번 갈 수 있어요. 한 번 깬 단계는 다음부터 빠르게 자동으로 다녀와요."),meal:L("착한 밥은 채소로, 간식은 엽전으로 먹어요. 배부름이 낮으면 체력이 떨어져요."),bag:L("탐험에서 얻은 물건은 마을 사람에게 선물하거나 사건에서 쓸 수 있어요."),rec:L("장부에서 자란 모습, 인연, 엄마의 단서, 엔딩 도감을 볼 수 있어요.")}[k]}
+function tipSeen(k){const seen=load(TIPK)||{};if(!seen[k]){seen[k]=1;store(TIPK,seen)}}
+function tipHTML(k){const t=tipText(k);if(!t||(load(TIPK)||{})[k])return '';return L("<div class=\"tipc\"><span>💡 {0}</span><button class=\"x\" data-tipok=\"{1}\">알겠어요</button></div>",[t,k])}
+function openSheet(k){if(UI.sheet&&UI.sheet!==k&&tipText(UI.sheet))tipSeen(UI.sheet);if(UI.sheet===k&&tipText(k))tipSeen(k);UI.sheet=UI.sheet===k?null:k;if(UI.sheet==='plan')guideDone(0);$('#sheet').hidden=!UI.sheet;renderTabs();if(UI.sheet)renderSheet();setTimeout(()=>{if(S)placeVil(true)},30)}
 function renderSheet(){
   const k=UI.sheet;const T={plan:L("일정표"),explore:L("탐험"),meal:L("공양"),bag:L("가방"),rec:L("큰스님의 사찰 장부")};
   $('#sheetT').textContent=T[k];
   const b=$('#sheetB');const st=b.scrollTop;
-  b.innerHTML=({plan:sPlan,explore:sExplore,meal:sMeal,bag:sBag,rec:sRec})[k]();
+  b.innerHTML=tipHTML(k)+({plan:sPlan,explore:sExplore,meal:sMeal,bag:sBag,rec:sRec})[k]();
   b.scrollTop=st;
+  guideMark();
 }
 function segs(key,opts){const cur=UI.seg[key]||opts[0][0];return `<div class="segs">${opts.map(([k,n])=>`<button class="seg" data-seg="${key}:${k}" aria-pressed="${cur===k}">${n}</button>`).join('')}</div>`}
 function seg(key,def){return UI.seg[key]||def}
@@ -2418,7 +2513,22 @@ function gtag(k){return k?`<span class="tg ${k}">${G[k].n}</span>`:''}
 function actFxText(a){const t=[];for(const k in a.g||{})t.push(G[k].n+'↑');for(const k in a.m||{})t.push(M[k]+(a.m[k]>0?'↑':'↓'));if(a.coin)t.push(L("엽전"));if(a.veg)t.push(L("채소"));if(a.c.tired<0)t.push(L("피로↓"));if(a.c.mood>8)t.push(L("기분↑"));if(a.rel)t.push(Object.keys(a.rel).map(r=>REL[r].n).join('·')+'↑');return t.join(' ')}
 function sPlan(){
   const d=UI.day;
-  return L("<p class=\"hint\">요일 칸을 누르고 아래에서 할 일을 고르세요. 한 주 7일을 모두 채우면 시작할 수 있어요.</p>\n  <div class=\"days\">{0}</div>\n  <div class=\"acts\">{1}</div>\n  {2}\n  <button class=\"btn big\" data-run>▶ 한 주 시작</button>",[S.plan.map((a,i)=>`<button class="day" data-day="${i}" aria-pressed="${i===d}"><small>${DAYS[i]}</small>${img(ACTS[a].sp)}<b>${ACTS[a].n}</b></button>`).join(''),Object.entries(ACTS).map(([k,a])=>`<button class="act" data-act="${k}">${img(a.sp)}<b>${a.n}</b>${gtag(ACT_T[k])}<small>${actFxText(a)}</small></button>`).join(''),condWarn()]);
+  return L("<p class=\"hint\">요일 칸을 누르고 아래에서 할 일을 고르세요. 한 주 7일을 모두 채우면 시작할 수 있어요.</p>\n  <div class=\"days\">{0}</div>\n  <div class=\"acts\">{1}</div>\n  {2}\n  <button class=\"btn big\" data-run>▶ 한 주 시작</button>",[S.plan.map((a,i)=>`<button class="day" data-day="${i}" aria-pressed="${i===d}"><small>${DAYS[i]}</small>${img(ACTS[a].sp)}<b>${ACTS[a].n}</b></button>`).join(''),Object.entries(ACTS).map(([k,a])=>`<button class="act" data-act="${k}">${img(a.sp)}<b>${a.n}</b>${gtag(ACT_T[k])}<small>${actFxText(a)}</small></button>`).join(''),condWarn()+forecast()]);
+}
+// 이번 주 일정대로 하면 컨디션이 어떻게 될지 미리 계산 (운·사건 빼고)
+function forecast(){
+  const c={full:S.full,sleep:S.sleep,tired:S.tired,mood:S.mood,health:S.health};const w=new Set();
+  for(const id of S.plan){const a=ACTS[id];if(!a)continue;
+    for(const k in a.c){if(!(k in c))continue;let v=a.c[k];if(k==='full'&&v<0)v*=.5;if(k==='tired'&&v>0)v*=zb('tiredx');if(k==='mood'&&v<0){if(hasGear('moodkeep'))v*=.6;v*=zb('moodx')}c[k]=clamp(c[k]+v,0,100)}
+    c.sleep=clamp(c.sleep+(id==='dawn'?0:7),0,100);c.tired=clamp(c.tired-5,0,100);c.mood=clamp(c.mood-1,0,100);
+    let h=0;if(c.full<15)h-=5;else if(c.full<30)h-=1;if(c.sleep<20)h-=3;if(c.tired>85)h-=4;if(!h)h=c.full>=40&&c.sleep>=40&&c.tired<70?3:2;c.health=clamp(c.health+h,0,100);
+    if(c.tired>85)w.add(L("피로가 너무 쌓여요. 낮잠을 넣으면 좋아요."));
+    if(c.full<30)w.add(L("주 후반에 배가 고파져요. 공양을 챙겨 주세요."));
+    if(c.sleep<20)w.add(L("잠이 모자라요. 새벽 예불을 줄이거나 낮잠을 넣어 주세요."));
+    if(c.health<30)w.add(L("이대로면 앓아누울 수 있어요."));
+  }
+  const row=['full','sleep','tired','mood','health'].map(k=>{const a=Math.round(S[k]),b=Math.round(c[k]),dv=b-a;const good=k==='tired'?dv<=0:dv>=0;return `<span class="${dv===0?'':good?'up':'dn'}">${COND[k]} ${a}→${b}</span>`}).join('');
+  return L("<div class=\"fcast\"><p class=\"sec\">🔮 이 일정대로라면 주말에는 (예상)</p><div class=\"chips\">{0}</div><p class=\"hint\" style=\"{1}\">{2}</p></div>",[row,w.size?'color:var(--red)':'',w.size?'⚠ '+[...w].join(' '):L("무리 없는 일정이에요. 👍 대성공·실패와 사건에 따라 조금 달라져요.")]);
 }
 function condWarn(){const w=[];if(S.full<30)w.push(L("배가 고파요. 공양을 먼저 챙겨 주세요."));if(S.tired>75)w.push(L("많이 지쳤어요. 낮잠을 넣어 주세요."));if(S.health<40)w.push(L("몸이 약해졌어요. 이대로면 앓아누울 수 있어요."));if(S.sleep<30)w.push(L("잠이 부족해요. 방에서 재워 주세요."));return w.length?`<p class="hint" style="color:var(--red)">⚠ ${w.join(' ')}</p>`:''}
 /* 탐험 */
@@ -2480,7 +2590,7 @@ function statPop(){
   popup(L("<div class=\"row\"><div style=\"width:64px\">{0}</div><div><h2>{1} 상태</h2><p class=\"hint\">{2}살 · {3} {4}띠 · {5}형</p></div></div>\n   <div class=\"stats4\">{6}\n   <div class=\"stbar\"><div class=\"lbl\"><span>⚡ 피로</span><b>{7}</b></div>{8}</div><div class=\"stbar\"><div class=\"lbl\"><span>💌 엄마 이야기</span><b>{9}</b></div>{10}</div></div>\n   <p class=\"sec\">성장 유형</p><div class=\"stats4\">{11}</div>\n   <p class=\"sec\">마음</p><div class=\"stats4\">{12}</div>",[img('a_'+Math.min(12,age())),S.name,age(),zod().ic,zod().n,G[domType()].n,[['health',L("💗 체력")],['mood',L("😊 기분")],['full',L("🍚 배부름")],['sleep',L("🌙 수면")]].map(([k,n])=>`<div class="stbar"><div class="lbl"><span>${n}</span><b>${Math.round(S[k])}</b></div>${bar(S[k],S[k]<30?'var(--red)':'')}</div>`).join(''),Math.round(S.tired),bar(S.tired,S.tired>70?'var(--red)':'#9A8FB8'),Math.round(S.mom),bar(S.mom,'#E58AA0'),Object.keys(G).map(k=>`<div class="stbar"><div class="lbl"><span>${G[k].n}</span><b>${Math.round(S.g[k])}</b></div>${bar(S.g[k],G[k].c)}</div>`).join(''),Object.keys(M).map(k=>`<div class="kv"><span>${M[k]}</span><b>${Math.round(S.m[k])}</b></div>`).join('')]));
 }
 function hotAction(k){
-  UI.last=Date.now();
+  UI.last=Date.now();if(k!=='door'&&k!=='ward'&&!S.wf[k])guideDone(4);
   if(k==='door'){walkTo(...SPOTS[S.room].door.map((v,i)=>i?v+18:v),()=>goPage(1));return}
   if(k==='ward'){popup(L("<h2>👘 옷장</h2>{0}",[wearList()]));return}
   if(S.wf[k]){toast(L("이번 주에는 이미 했어요. 다음 주에 또 해요!"));return}
@@ -2508,6 +2618,7 @@ function storyReady(k){const got=S.story[k]||[];return STORY[k].find(t=>S.rel[k]
 function npcMenu(k){
   if(k==='truck')return truckShop();
   if(k==='merchant')return merchantShop();
+  guideDone(6);
   const r=REL[k],st=storyReady(k),talked=S.wf['talk_'+k],gifted=S.wf['gift_'+k];
   const askMom=k==='elder'&&S.askS!==age()+'-'+si()&&age()>=7;
   popup(L("<div class=\"row\"><div style=\"width:52px\">{0}</div><div style=\"flex:1\"><h2>{1}</h2><p class=\"hint\">{2} · {3}을 알려 줘요</p>{4}</div></div>\n   <div class=\"choices\">{5}\n   <button data-talk=\"{6}\" {7}>🗨 이야기 나누기<small>{8}</small></button>\n   <button data-giftmenu=\"{9}\" {10}>🎁 선물하기<small>{11}</small></button>\n   {12}</div>",[npcSVG(k),r.n,r.who||L("절의 큰 어른"),r.teach,bar(S.rel[k],'#D2668A'),st?L("<button data-story=\"{0}\">💬 이야기 \"{1}\"<small>새 이야기가 열렸어요</small></button>",[k,st[1]]):'',k,talked?'disabled':'',talked?L("이번 주에는 이미 이야기했어요"):L("관계↑"),k,gifted?'disabled':'',gifted?L("이번 주에는 이미 선물했어요"):L("좋아하는 물건이면 관계가 크게 올라요"),askMom?L("<button data-askmom>💌 엄마 소식 여쭙기<small>계절마다 한 번</small></button>"):'']));
@@ -2555,9 +2666,10 @@ function sceneHTML(st={}){
   const f=bg==='night'?' night':st.filter?' '+st.filter:'';
   let h=`<img class="bgi ${cls}${f}" src="${IMG[k]}" alt="">${st.sharp?'':'<div class="veil"></div>'}`;
   if(st.banner)h+=`<div class="banner">${st.banner}</div>`;
-  if(st.actor!==null&&!st.noActor){const a=st.actor||'a_'+Math.min(13,age());const f2=POSE[a]||1;h+=`<div class="actor${st.work?' work':''}${st.npc?' side':''}" style="height:${(st.npc?44:54)*f2}%">${img(a)}</div>`}
+  if(st.actor!==null&&!st.noActor){const a=st.actor||'a_'+Math.min(13,age());const f2=POSE[a]||1;h+=`<div class="actor${st.work?' work':''}${st.npc?' side':''}${st.stamp==='great'?' hopg':st.stamp==='fail'?' wobf':''}" style="height:${(st.npc?44:54)*f2}%">${img(a)}</div>`}
   if(st.npc)h+=`<div class="npcR">${npcSVG(st.npc)}</div>`;
   if(st.icon)h+=`<div class="evico">${st.icon.startsWith('i_')||st.icon==='truck'?img(st.icon):st.icon}</div>`;
+  if(st.reward)h+=rewardHTML(st.reward);
   if(st.stamp)h+=`<div class="stamp ${st.stamp}">${{great:L("대성공!"),ok:L("성공"),fail:L("실패…")}[st.stamp]}</div>`;
   if(st.coin)h+=`<div class="coinpop">🪙</div>`;
   if(st.spark)h+=Array.from({length:6},(_,i)=>`<span class="sparkle" style="left:${rand(10,85)}%;top:${rand(10,60)}%;animation-delay:${i*.25}s">${st.spark}</span>`).join('');
@@ -2566,7 +2678,7 @@ function sceneHTML(st={}){
 function wait(ms){if(UI.skip||UI.speed===0)return Promise.resolve();return new Promise(r=>setTimeout(r,ms))}
 // 대사 한 장면: choices가 있으면 고른 번호를 돌려줘요
 function say(stage,who,text,{fx=null,choices=null,btn=L("다음"),auto=0,note=''}={}){
-  $('#scene').innerHTML=sceneHTML(stage);
+  $('#scene').innerHTML=sceneHTML(stage);if(stage.stamp)sfx(stage.stamp);if(stage.reward)sfx('r'+bestGrade(stage.reward));if(stage.coin)setTimeout(()=>sfx('coin'),380);
   const box=$('#tbox');
   box.innerHTML=`${who?`<div class="who2">${who}</div>`:''}<p>${text}</p>${fx?chipsHTML(fx):''}${note?`<p class="hint">${note}</p>`:''}
    ${choices?`<div class="choices">${choices.map((c,i)=>`<button data-i="${i}" ${c.dis?'disabled':''} ${c.need?'data-need':''}>${c.t}${c.s?`<small>${c.s}</small>`:''}</button>`).join('')}</div>`:`<div class="row" style="justify-content:flex-end"><button class="btn" data-i="0">${btn}</button></div>`}`;
@@ -2575,7 +2687,7 @@ function say(stage,who,text,{fx=null,choices=null,btn=L("다음"),auto=0,note=''
     box.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>fin(+b.dataset.i));
     const first=box.querySelector('button[data-i]:not([disabled])');if(first)first.focus({preventScroll:true});
     if(!choices&&(UI.speed===0||UI.skip))fin(0);
-    else if(!choices&&auto)setTimeout(()=>fin(0),auto);
+    else if(!choices&&auto&&!OPT.manual)setTimeout(()=>fin(0),auto*(OPT.big?1.3:1));
   });
 }
 
@@ -2659,7 +2771,7 @@ async function runWeek(){
   save();
   if(S.week>=WEEKS){await ending();UI.busy=false;return}
   thClose();UI.busy=false;roomSig='';vilSig='';render();
-  if(S.week%16===0)tempSprite('p_cheer',2500),bubble(L("{0}살이 되었어요!",[age()]),3000);
+  if(S.week%16===0)sfx('up'),tempSprite('p_cheer',2500),bubble(L("{0}살이 되었어요!",[age()]),3000);
 }
 
 /* ================= 이벤트 ================= */
@@ -2742,6 +2854,50 @@ async function yearEnd(){
   addLog(L("{0}살을 마무리했어요.",[a]));
 }
 
+/* ================= 초반 길잡이 (처음 몇 분 동안 할 일을 한 줄로 알려 줘요) ================= */
+const GUIDE=[
+ {t:L("아래 「일정표」를 눌러 보세요"),sel:'[data-tab=plan]'},
+ {t:L("요일을 고르고 할 일을 하나 바꿔 보세요"),sheet:'plan',sel2:'#sheetB .acts',sel:'[data-tab=plan]'},
+ {t:L("「▶ 한 주 시작」을 눌러 한 주를 보내요"),sheet:'plan',sel2:'#sheetB [data-run]',sel:'[data-tab=plan]'},
+ {t:L("「공양」에서 밥이나 간식을 챙겨 주세요"),sheet:'meal',sel2:['#sheetB .list .btn:not(:disabled)','#sheetB .segs .seg[aria-pressed=false]'],sel:'[data-tab=meal]'},
+ {t:L("방의 침대·창가·책상을 눌러 보세요"),room:1,sel:'#roomBox .hot:not([data-used])'},
+ {t:L("「탐험」을 한 번 다녀와요"),sheet:'explore',sel2:'#sheetB .stg:not(:disabled)',sel:'[data-tab=explore]'},
+ {t:L("옆으로 넘겨 마을 사람과 이야기해 보세요"),vil:1,sel:'#vworld .npc:not(.truck)'},
+];
+function gIdx(){if(!S)return 99;if(S.guide===undefined)S.guide=S.week>0?99:0;return S.guide}
+function guideOn(){return gIdx()<GUIDE.length}
+function guideDone(i){
+  if(!S||gIdx()!==i)return;S.guide++;const last=S.guide>=GUIDE.length;const c=last?20:5;S.coin+=c;save();
+  setTimeout(()=>{sfx('coin');toast(last?L("🎉 길잡이 끝! 이제 마음껏 키워 보세요. 엽전 +{0}",[c]):L("✔ 길잡이 {0}/{1} 완료! 엽전 +{2}",[i+1,GUIDE.length,c]),2600)},120);
+  if(UI.busy)return;render();
+}
+function guideTarget(){
+  const g=GUIDE[gIdx()];if(!g)return null;
+  if(g.vil){return UI.page===1?$(g.sel):$('#dots')}
+  if(g.room&&UI.page!==0)return $('#dots');
+  if(g.sheet&&UI.sheet===g.sheet&&g.sel2){for(const q of [].concat(g.sel2)){const e=$(q);if(e)return e}}
+  return $(g.sel);
+}
+function guideMark(){
+  document.querySelectorAll('.ghl').forEach(e=>e.classList.remove('ghl'));
+  if(!guideOn()||!$('#th').hidden||!$('#title').hidden)return;
+  const el=guideTarget();if(!el)return;el.classList.add('ghl');
+  if(UI.gLast!==S.guide+'|'+UI.sheet){UI.gLast=S.guide+'|'+UI.sheet;if(el.closest('#sheetB'))el.scrollIntoView({block:'nearest',behavior:'smooth'})}
+}
+function guideQuest(){
+  const g=GUIDE[gIdx()];
+  return `<span>🧭 <b>${L("길잡이 {0}/{1}",[S.guide+1,GUIDE.length])}</b> · ${g.t}</span><button class="gskip" data-gskip>${L("건너뛰기")}</button>`;
+}
+/* ================= 보상 연출 (등급별 색·빛·효과음) ================= */
+const GORD={c:0,u:1,r:2,l:3};
+function bestGrade(list){let b='c';for(const k of list){const g=(ITEM[k]&&ITEM[k].g)||'c';if(GORD[g]>GORD[b])b=g}return b}
+function rewardHTML(list){
+  const b=bestGrade(list);const title={c:L("득템!"),u:L("반짝! 희귀한 걸 찾았어요!"),r:L("우와! 레어 물건이에요!"),l:L("✨ 전설의 물건! ✨")}[b];
+  const cards=list.map((k,i)=>{const it=ITEM[k];return `<div class="rcard g${it.g}" style="animation-delay:${.25+i*.2}s"><div class="ri">${it.img?img(it.img):it.ic}</div><b>${it.n}</b><span class="gr ${it.g}">${GRADE[it.g]}</span></div>`}).join('');
+  return `<div class="rwd rw${b}"><div class="rays"></div><div class="rwt">${title}</div><div class="rwc">${cards}</div></div>`;
+}
+function rewardLine(list){return pick({c:[L("주머니에 쏙! 오늘도 알찬 하루예요."),L("이건 내 보물 상자에 넣어야지!")],u:[L("눈이 반짝반짝! 큰스님께 자랑해야지."),L("보리한테 보여 주면 깜짝 놀라겠다!")],r:[L("심장이 콩닥콩닥… 이건 진짜 보물이에요!"),L("손바닥 위에서 빛이 나요! 꿈인가 봐요.")],l:[L("어, 어, 어?! 손이 떨려서 놓칠 뻔했어요!!"),L("산신령님이 주신 걸까요?! 두 손으로 꼭 쥐었어요.")]}[bestGrade(list)])}
+
 /* ================= 탐험 ================= */
 async function explore(i){
   if(UI.busy)return;const ok=canExplore();if(ok!==true){toast(ok);return}
@@ -2782,11 +2938,12 @@ async function explore(i){
     if(e.rel&&e.ch)merge(d,applyFx(e.rel));
     S.x.clear.push(i);if(x[1]==='special')cnt('special');
   }
+  if(got.length)await say({...st,stamp:null,reward:got},S.name,rewardLine(got),{btn:L("가방에 넣기")});
   const after={mood:10,tired:18,full:-18};if(hurt)after.health=-8;
   const d2=applyFx(after);cnt('explore');
   await say({bg:'room',actor:hurt?'e_sick':'s_energy',banner:L("탐험을 마치고")},S.name,hurt?L("다친 곳이 욱신거려요. 그래도 재밌었어요!"):L("다녀왔어요! 배고파요~"),{fx:d2});
   addLog(L("탐험 「{0}」{1}",[x[0],got.length?': '+got.map(k=>ITEM[k].n).join(', '):'']));
-  thClose();UI.busy=false;save();render();
+  thClose();UI.busy=false;save();render();guideDone(5);
 }
 
 /* ================= 엔딩 ================= */
@@ -2849,13 +3006,13 @@ async function intro(){
   await say({bg:'night',actor:'e_sad',npc:'mom',banner:L("약속")},L("엄마"),L("\"{0}아, 엄마가 몸이 다 나으면 꼭 데리러 올게. 연등이 가득 걸리는 날, 꼭.\"\n엄마는 눈물을 닦던 손수건을 {1}의 손에 쥐여 주었어요.",[S.name,S.name]));
   await say({bg:'room',actor:'e_sad',banner:L("엄마의 단서")},'',`🔎 ${CLUE.hanky.n}\n${CLUE.hanky.d}`);
   await say({bg:'hall',actor:'a_6',npc:'elder',banner:L("산사의 첫날")},L("큰스님"),L("\"오늘부터 여기가 네 집이다. 울어도 괜찮다. 대신 밥은 꼭 먹자꾸나.\""));
-  await say({bg:'room',actor:'p_front',banner:L("도움말")},'',L("· 📅 일정표에서 한 주 7일의 할 일을 정해요. 일정마다 수행·노동·관계·자유가 자라요.\n· 방의 침대·책상·창가·옷장·고양이를 눌러 보세요. 동자승을 쓰다듬고, 볼을 콕, 배를 간질이고, 끌어서 옮길 수도 있어요.\n· 옆으로 넘기거나 문을 누르면 절 마을로 나가요. 사람들과 친해지면 이야기가 열려요.\n· 왼쪽 위 얼굴을 두 번 누르면 상태를 볼 수 있어요."),{btn:L("시작!")});
+  await say({bg:'room',actor:'p_front',banner:L("도움말")},'',L("· 📅 일정표에서 한 주 7일의 할 일을 정해요. 일정마다 수행·노동·관계·자유가 자라요.\n· 방의 침대·책상·창가·옷장·고양이를 눌러 보세요. 동자승을 쓰다듬고, 볼을 콕, 배를 간질이고, 끌어서 옮길 수도 있어요.\n· 옆으로 넘기거나 문을 누르면 절 마을로 나가요. 사람들과 친해지면 이야기가 열려요.\n· 왼쪽 위 얼굴을 두 번 누르면 상태를 볼 수 있어요.\n· ⚙ 설정에서 게임 방법을 다시 보고, 글자 크기와 넘김 방식도 바꿀 수 있어요."),{btn:L("시작!")});
   thClose();UI.busy=false;addLog(L("산사에서의 첫날. 엄마가 손수건을 주고 떠났어요."));
 }
 
 /* ================= 버튼 연결 ================= */
 function cook(id){
-  const r=RECIPES.find(x=>x.id===id);if(!hasNeed(r.need)||S.full>=95)return;
+  const r=RECIPES.find(x=>x.id===id);if(!hasNeed(r.need)||S.full>=95)return;guideDone(3);
   for(const k in r.need){if(VEG[k])S.veg[k]-=r.need[k];else for(let j=0;j<r.need[k];j++)useItem(k)}
   const over=S.full+r.fx.full>100;const fx={...r.fx};for(const k of ['health','mood'])if(fx[k])fx[k]*=zb('meal');
   const d=applyFx(fx);if(over)S.body.fat=clamp(S.body.fat+2,0,100);cnt('cooked');
@@ -2863,7 +3020,7 @@ function cook(id){
   addLog(L("{0}을(를) 먹었어요.",[r.n]));after();
 }
 function snack(id){
-  const r=SNACKS.find(x=>x.id===id);if(S.coin<r.cost||S.full>=95)return;
+  const r=SNACKS.find(x=>x.id===id);if(S.coin<r.cost||S.full>=95)return;guideDone(3);
   S.coin-=r.cost;const fx={...r.fx};fx.health*=zb('snackx');
   const d=applyFx(Object.assign(fx,r.g));S.body.fat=clamp(S.body.fat+r.fat,0,100);cnt('snack');
   tempSprite('e_excited',2600);heroClass('hop',1000);bubble(r.say);toast(`${r.n} · ${Object.entries(d).map(([k,v])=>label(k)+(v>0?'+':'')+(Math.abs(v)<1?v.toFixed(1):Math.round(v))).join(' ')}`);
@@ -2871,17 +3028,36 @@ function snack(id){
 }
 function wearToggle(k){const w=WEAR[k];const on=S.wear[w.k]===k;S.wear[w.k]=on?(w.k==='hat'?'none':'noacc'):k;after();if(!$('#pop').hidden&&$('#pop').querySelector('h2').textContent.includes(L("옷장")))popup(L("<h2>👘 옷장</h2>{0}",[wearList()]));if(!on){goPage(0);tempSprite('a_'+Math.min(12,age()),1500);heroClass('spin',1000);bubble(L("짠! 어때요? 빙글~"))}}
 function buyWear(k){const w=WEAR[k];if(S.coin<w.cost)return;S.coin-=w.cost;S.owned.push(k);addLog(L("{0}을(를) 샀어요.",[w.n]));wearToggle(k)}
+function onoff(v){return v?L("켜짐"):L("꺼짐")}
+function settingsPop(){
+  popup(L("<h2>⚙ 설정</h2><div class=\"choices\"><button id=\"howto\">📖 게임 방법 보기<small>일정·상태·공양·탐험·마을을 다시 읽어요</small></button><button id=\"snd\">🔔 소리<span class=\"st\">{0}</span></button><button id=\"oBig\">🔠 글자 크게<span class=\"st\">{1}</span><small>작은 글씨를 키워요</small></button><button id=\"oCalm\">🍃 움직임 줄이기<span class=\"st\">{2}</span><small>흔들림·떨어지는 꽃잎을 멈춰요</small></button><button id=\"oMan\">👆 직접 눌러 넘기기<span class=\"st\">{3}</span><small>한 주 연출이 저절로 넘어가지 않아요. 천천히 읽을 수 있어요</small></button><button id=\"restart\">처음부터 새로 시작</button></div>{4}",[onoff(sound),onoff(OPT.big),onoff(calmOn()),onoff(OPT.manual),langSwitch()]));
+  const re=()=>{store(OPTK,OPT);applyOpts();settingsPop();if(S)setTimeout(()=>placeVil&&placeVil(true),60)};
+  $('#snd').onclick=()=>{sound=!sound;store(SND,sound);settingsPop();beep(720,.05)};
+  $('#oBig').onclick=()=>{OPT.big=!OPT.big;re()};
+  $('#oCalm').onclick=()=>{OPT.calm=!calmOn();re()};
+  $('#oMan').onclick=()=>{OPT.manual=!OPT.manual;re()};
+  $('#howto').onclick=howTo;
+  bindRestart();
+}
+function bindRestart(){
+$('#restart').onclick=()=>{popup(L("<h2>정말 처음부터 할까요?</h2><p class=\"hint\">지금 키우던 동자승 기록이 사라져요. 엔딩 도감은 남아요.</p><button class=\"btn\" id=\"yes\">네, 새로 시작</button>"));$('#yes').onclick=()=>{try{localStorage.removeItem(SAVE)}catch(e){}S=null;closePop();showTitle()}};
+}
+function howTo(){
+  popup(L("<h2>📖 게임 방법</h2><div class=\"howto\"><h3>📅 일정표</h3><p>요일을 누르고 할 일을 골라 한 주 7일을 채운 뒤 「한 주 시작」을 눌러요. 일정마다 수행·노동·관계·자유가 자라고, 아래 예상 칸에서 주말 컨디션을 미리 볼 수 있어요.</p><h3>💗 상태</h3><p>배부름·수면·피로·기분이 나빠지면 체력이 떨어지고 앓아누워요. 왼쪽 위 얼굴을 두 번 누르면 자세히 보여요.</p><h3>🍚 공양</h3><p>채소로 만드는 착한 밥은 몸에 좋고, 엽전으로 사는 간식은 기분이 좋아지지만 통통해져요.</p><h3>🧭 탐험</h3><p>하루에 두 번, 50단계를 차례로 열어요. 물건을 얻어 선물하거나 사건에서 써요.</p><h3>🏡 방과 마을</h3><p>방의 침대·책상·창가·고양이는 한 주에 한 번씩 쓸 수 있어요. 옆으로 넘기면 마을이에요. 사람들과 친해지면 이야기와 엄마의 단서가 열려요.</p><h3>🪷 엔딩</h3><p>13살이 되면 자란 모습에 따라 성장 엔딩과 엄마 이야기 엔딩을 만나요. 한쪽만 키우면 버릇이 생기니 골고루 키워 보세요.</p></div>"));
+}
 let porT=0;
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
   const d=t.dataset;
   if(t.id==='por'){const now=Date.now();if(now-porT<400){statPop();porT=0}else{porT=now;toast(L("얼굴을 두 번 누르면 상태를 볼 수 있어요"),1200)}return}
   if(d.tab){openSheet(d.tab);return}
+  if(d.tipok){tipSeen(d.tipok);renderSheet();return}
   if(t.id==='sheetX'){openSheet(UI.sheet);return}
   if(d.seg){const [k,v]=d.seg.split(':');UI.seg[k]=v;renderSheet();return}
   if(d.day!==undefined){UI.day=+d.day;renderSheet();return}
-  if(d.act){S.plan[UI.day]=d.act;UI.day=(UI.day+1)%7;save();renderSheet();beep(560,.04);return}
-  if(d.run!==undefined){runWeek();return}
+  if(d.act){guideDone(1);S.plan[UI.day]=d.act;UI.day=(UI.day+1)%7;save();renderSheet();beep(560,.04);return}
+  if(d.run!==undefined){guideDone(2);runWeek();return}
+  if(d.gskip!==undefined){S.guide=99;save();render();return}
   if(d.stage!==undefined){explore(+d.stage);return}
   if(d.cook){cook(d.cook);return}
   if(d.snack){snack(d.snack);return}
@@ -2902,14 +3078,13 @@ document.addEventListener('click',e=>{
   if(d.skip!==undefined){UI.skip=true;const b=$('#tbox button[data-i]');if(b)b.click();return}
   if(t.id==='deco'){decoShop();return}
   if(t.id==='goRoom'){goPage(0);return}
-  if(t.id==='gear'){popup(L("<h2>⚙ 설정</h2><div class=\"choices\"><button id=\"snd\">소리 {0}</button><button id=\"restart\">처음부터 새로 시작</button></div>{1}",[sound?L("끄기"):L("켜기"),langSwitch()]));
-    $('#snd').onclick=()=>{sound=!sound;store(SND,sound);closePop()};
-    $('#restart').onclick=()=>{popup(L("<h2>정말 처음부터 할까요?</h2><p class=\"hint\">지금 키우던 동자승 기록이 사라져요. 엔딩 도감은 남아요.</p><button class=\"btn\" id=\"yes\">네, 새로 시작</button>"));$('#yes').onclick=()=>{try{localStorage.removeItem(SAVE)}catch(e){}S=null;closePop();showTitle()}};return}
+  if(t.id==='gear'){settingsPop();
+    return}
 });
-$('#quest').addEventListener('click',()=>{if(S&&(S.week%3===2||S.week%16===9))goPage(1)});
+$('#quest').addEventListener('click',()=>{if(S&&!guideOn()&&(S.week%3===2||S.week%16===9))goPage(1)});
 $('#pop').addEventListener('click',e=>{if(e.target.id==='pop')closePop()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#pop').hidden)closePop()});
-$('#pages').addEventListener('scroll',()=>{const p=$('#pages');const i=Math.round(p.scrollLeft/p.clientWidth);if(i!==UI.page){UI.page=i;$('#dots').innerHTML=[0,1,2].map(j=>`<i ${i===j?'data-on':''}></i>`).join('');if(i===1)placeVil(true);if(i===2&&window.sanRender)sanRender()}},{passive:true});
+$('#pages').addEventListener('scroll',()=>{const p=$('#pages');const i=Math.round(p.scrollLeft/p.clientWidth);if(i!==UI.page){UI.page=i;setTimeout(guideMark,50);$('#dots').innerHTML=[0,1,2].map(j=>`<i ${i===j?'data-on':''}></i>`).join('');if(i===1)placeVil(true);if(i===2&&window.sanRender)sanRender()}},{passive:true});
 window.addEventListener('resize',()=>{if(S)placeVil(true)});
 let wired=false;
 function boot(returning){
