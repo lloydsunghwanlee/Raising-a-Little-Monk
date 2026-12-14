@@ -328,6 +328,8 @@ html.calm .ghl::after{animation:none}
 @keyframes chipin{0%{transform:translateY(6px) scale(.7);opacity:0}70%{transform:translateY(-2px) scale(1.08)}100%{transform:none;opacity:1}}
 .scene .actor.hopg img{animation:hop .5s ease-out 2}
 .scene .actor.wobf img{animation:wob .35s ease-in-out 3}
+.rcard small{font-size:.68rem;color:#7D6A60;line-height:1.25}
+.quest[data-road]{cursor:pointer}
 .howto h3{font-size:1rem;margin:6px 0 2px}
 .howto p{margin:0 0 4px;font-size:.86rem;line-height:1.5}
 .langsw button[aria-pressed="true"]{background:#6B4F3A;color:#FFF8EE;border-color:#6B4F3A}
@@ -1656,6 +1658,46 @@ const EN={
 "동자승의 방": "The Little Monk's Room",
 "절 마을": "Temple Village",
 "산사 마당 (함께 놀기)": "Temple Courtyard (play together)",
+"이번 주": "This week",
+"{0}주 뒤": "In {0} wk",
+"부처님 오신 날 연등 축제": "Buddha's Birthday Lantern Festival",
+"봄 1~3주에 연등을 만들어 두면 축제가 더 환해져요": "Make lanterns in Spring weeks 1–3 and the festival will shine brighter",
+"운명을 바꾸는 물건을 팔아요": "Sells items that change your fate",
+"생일": "Birthday",
+"큰스님이 미역국을 끓여 주세요": "The Head Monk makes seaweed soup for you",
+"{0}살 생일잔치와 새 모습": "Turning {0} and a new look",
+"나이를 먹으면 키도 크고 모습도 바뀌어요": "Growing older means growing taller and looking different",
+"13살 엔딩": "The age-13 endings",
+"자란 모습에 따라 성장 엔딩과 엄마 이야기 엔딩을 만나요": "Meet a growth ending and a Mom story ending based on how they grew",
+"큰스님께 엄마 소식 여쭙기": "Ask the Head Monk about Mom",
+"7살부터": "From age 7",
+"마을의 큰스님에게 물어볼 수 있어요": "You can ask the Head Monk in the village",
+"엄마의 첫 편지": "Mom's first letter",
+"8살 · 엄마 이야기 28 이상": "Age 8 · Mom story 28+",
+"창가 기도·편지 쓰기로 엄마 이야기를 키워요 (지금 {0})": "Grow the Mom story by praying at the window and writing letters (now {0})",
+"특별한 장소 탐험": "Exploring special places",
+"오래된 탑, 비밀의 연못… 방물장수의 보물 지도가 있으면 더 일찍 가요": "An old pagoda, a secret pond… with the peddler's treasure map you can go sooner",
+"방 꾸미기 「{0}」": "Decorate room: \"{0}\"",
+"엽전 {0}/{1}": "Coins {0}/{1}",
+"{0} 이야기 「{1}」": "{0}'s story: \"{1}\"",
+"인연 {0}/{1}": "Bond {0}/{1}",
+"지금 마을에서 들을 수 있어요!": "You can hear it in the village now!",
+"이야기 나누기·선물로 친해져요": "Grow closer by chatting and giving gifts",
+"앞으로 열릴 것": "Coming up",
+"다가오는 행사와 아직 잠긴 이야기예요. 조건을 채우면 하나씩 열려요.": "Upcoming events and stories still locked. They open one by one as you meet the conditions.",
+"앞으로": "Coming up",
+"마음이 고요~해졌어요. 파리가 코에 앉아도 참을 수 있어요!": "My mind is so calm now. I can stay still even with a fly on my nose!",
+"경전 한 줄이 이제 술술 읽혀요!": "Sutra lines read so smoothly now!",
+"빗자루질 속도가 두 배! 낙엽이 저절로 모이는 것 같아요.": "Sweeping speed doubled! The leaves practically gather themselves.",
+"팔뚝에 알통이… 생긴 것 같기도 해요!": "I think… I might have a little muscle on my arm!",
+"마을 사람들이 이름을 불러 줘요. 인기 스님이 됐어요!": "The villagers call me by name. I'm a popular little monk now!",
+"보리가 \"너랑 노는 게 제일 좋아!\" 했어요.": "Bori said, \"Playing with you is the best!\"",
+"뒷산의 비밀 길을 하나 더 알게 됐어요!": "I found one more secret path on the back hill!",
+"구름 모양만 봐도 내일 날씨를 맞혀요!": "I can guess tomorrow's weather just from the clouds!",
+"✨ 성장 단계 업!": "✨ Level up!",
+"{0} Lv.{1} 달성!": "{0} Lv.{1} reached!",
+"좋아요!": "Yay!",
+"{0} Lv.{1}! 한 뼘 더 자랐어요": "{0} Lv.{1}! Grew a little more",
 "아래 「일정표」를 눌러 보세요": "Tap \"Schedule\" below",
 "요일을 고르고 할 일을 하나 바꿔 보세요": "Pick a day and change one activity",
 "「▶ 한 주 시작」을 눌러 한 주를 보내요": "Press \"▶ Start the Week\" to live out a week",
@@ -2303,7 +2345,7 @@ const TABS=[['plan',L("일정표"),'📅'],['explore',L("탐험"),'🧭'],['meal
 function render(){
   if(!S)return;
   $('#hName').textContent=S.name;
-  $('#hAge').textContent=L("{0}살 · {1}띠 · {2}형",[age(),zod().n,G[domType()].n]);
+  $('#hAge').textContent=L("{0}살 · {1}띠 · {2}형",[age(),zod().n,G[domType()].n])+' Lv.'+glv(domType());
   $('#hDate').textContent=dateLabel();
   $('#hCoin').textContent=S.coin;
   $('#porImg').src=IMG['a_'+Math.min(12,age())];
@@ -2318,6 +2360,7 @@ function renderQuest(){
   if(si()===0&&wk()<=3)h=L("<span>🏮 <b>부처님 오신 날 준비</b> · 연등을 만들어요</span><b>{0}/5개</b>",[S.lan]);
   else if(S.week%3===2)h=L("<span>🚚 <b>채소 트럭</b>이 마을에 왔어요</span><b>마을로 →</b>");
   else if(S.week%16===9)h=L("<span>🎒 <b>방물장수</b>가 마을에 왔어요</span><b>마을로 →</b>");
+  delete q.dataset.road;if(!h){h=questNext();if(h)q.dataset.road='1'}
   q.hidden=!h;q.innerHTML=h;
 }
 function renderTabs(){
@@ -2572,13 +2615,14 @@ function ht(){return Math.round(115+(Math.min(13,6+S.week/16)-6)*5.6+S.body.sb)}
 function wt(){return Math.round((20+(S.week/16)*3.6)*(0.85+S.body.fat/100*.3)+S.body.musc/25)}
 function sRec(){
   const s=seg('rec','info');
-  let h=segs('rec',[['info',L("기본")],['rel',L("인연")],['mom',L("엄마")],['log',L("활동")],['inc',L("사건")],['end',L("엔딩")]]);
+  let h=segs('rec',[['info',L("기본")],['rel',L("인연")],['mom',L("엄마")],['log',L("활동")],['inc',L("사건")],['road',L("앞으로")],['end',L("엔딩")]]);
   const z=zod();
   if(s==='info')h+=L("<div class=\"hanji\"><h3>📜 {0} 행자</h3>\n    <p>나이 <b>{1}살</b> · 생일 <b>{2}월 {3}일</b> · <b>{4} {5}띠</b> ({6}형 기질)</p>\n    <p>👍 {7}<br>👎 {8}</p>\n    <p>지금 성장 유형: <b>{9}형</b> · 키 <b>{10}cm</b> · 몸무게 <b>{11}kg</b> · 근육 <b>{12}</b></p>\n    <div class=\"stats4\">{13}</div>\n    <div class=\"stats4\" style=\"margin-top:8px\">{14}</div>\n    <p class=\"hint\" style=\"margin-top:8px\">한쪽만 크게 자라면 버릇이 생겨요. 예를 들어 자유가 높고 관계가 낮으면 일정을 무시하고 놀러 가기도 해요.</p></div>",[S.name,age(),S.bm,S.bd,z.ic,z.n,G[z.t].n,z.up,z.dn,G[domType()].n,ht(),wt(),Math.round(S.body.musc),Object.keys(G).map(k=>`<div class="stbar"><div class="lbl"><span>${G[k].n}</span><b>${Math.round(S.g[k])}</b></div>${bar(S.g[k],G[k].c)}</div>`).join(''),Object.keys(M).map(k=>`<div class="kv"><span>${M[k]}</span><b>${Math.round(S.m[k])}</b></div>`).join('')]);
   if(s==='rel')h+=L("<div class=\"hanji\"><h3>🤝 인연</h3>{0}</div>",[Object.entries(REL).map(([k,r])=>L("<div style=\"display:flex;gap:10px;align-items:center;margin:6px 0\"><div style=\"width:34px;flex:none\">{0}</div><div style=\"flex:1\"><div class=\"kv\"><span><b>{1}</b> · {2}</span><b>{3}</b></div>{4}<small class=\"hint\">이야기 {5}/3 · 다음 이야기는 {6}부터</small></div></div>",[npcSVG(k),r.n,r.teach,Math.round(S.rel[k]),bar(S.rel[k],'#D2668A'),(S.story[k]||[]).length,STORY[k].find(t=>!(S.story[k]||[]).includes(t[0]))?.[0]??L("모두 봄")])).join('')]);
   if(s==='mom')h+=L("<div class=\"hanji\"><h3>💌 엄마를 기다리며</h3><p>그리움과 이야기 진행 <b>{0}</b>/100</p>{1}\n    <p>쓴 편지 <b>{2}</b>통 · 기도 <b>{3}</b>번 · 받은 편지 <b>{4}</b>통 · 큰스님의 믿음 <b>{5}</b></p>\n    <h3 style=\"margin-top:8px\">찾은 단서 {6}/{7}</h3>{8}\n    <p class=\"hint\">편지를 쓰고(방의 책상), 기도하고(방의 창가), 큰스님께 여쭙고, 탐험하며 단서를 모아요. 마음이 고르게 자라야 엄마를 다시 만날 수 있어요.</p></div>",[Math.round(S.mom),bar(S.mom,'#E58AA0'),S.letters,S.prayers,S.gotLetters,Math.round(S.rel.elder),S.clues.length,Object.keys(CLUE).length,Object.entries(CLUE).map(([k,c])=>S.clues.includes(k)?`<p>🔎 <b>${c.n}</b> — ${c.d}</p>`:L("<p style=\"opacity:.5\">❔ 아직 모르는 단서</p>")).join('')]);
   if(s==='log')h+=L("<div class=\"hanji\"><h3>📖 육아일기</h3><div class=\"logl\">{0}</div></div>",[S.log.slice(0,60).map(l=>L("<div><small>{0}살 {1} {2}주</small><span>{3}</span></div>",[6+Math.floor(l.w/16),SEASON_N[SEASONS[Math.floor(l.w%16/4)]],l.w%4+1,l.t])).join('')||L("<p>아직 기록이 없어요.</p>")]);
   if(s==='inc')h+=L("<div class=\"hanji\"><h3>⚖ 사건과 선택</h3>{0}</div>",[S.inc.length?S.inc.map(i=>L("<p><b>{0}</b> ({1}살) — {2}</p>",[i.n,6+Math.floor(i.w/16),i.c])).join(''):L("<p>아직 큰 사건이 없었어요.</p>")]);
+  if(s==='road')h+=`<div class="hanji"><h3>🗺 ${L("앞으로 열릴 것")}</h3><p class="hint">${L("다가오는 행사와 아직 잠긴 이야기예요. 조건을 채우면 하나씩 열려요.")}</p>${roadmapHTML()}</div>`;
   if(s==='end'){const gal=load(GAL)||{};h+=L("<div class=\"hanji\"><h3>🪷 엔딩 도감 {0}/{1}</h3><p class=\"hint\">13살이 되면 성장 엔딩과 엄마 이야기 엔딩을 하나씩 만나요.</p>\n    <p class=\"sec\">엄마 이야기</p><div class=\"endc\">{2}</div>\n    {3}</div>",[Object.keys(gal).length,END.length+MEND.length,MEND.map(e=>`<div ${gal['m_'+e.id]?'data-on':''}><b>${gal['m_'+e.id]?e.n:'???'}</b>${e.h}</div>`).join(''),[L("히든"),L("복합 성장"),L("성장 불균형"),L("수행"),L("노동"),L("관계"),L("자유")].map(k=>`<p class="sec" style="margin-top:8px">${k}</p><div class="endc">${END.filter(e=>e.k===k).map(e=>`<div ${gal[e.id]?'data-on':''}><b>${gal[e.id]?e.n:'???'}</b>${e.h}</div>`).join('')}</div>`).join('')])}
   return h;
 }
@@ -2670,6 +2714,7 @@ function sceneHTML(st={}){
   if(st.npc)h+=`<div class="npcR">${npcSVG(st.npc)}</div>`;
   if(st.icon)h+=`<div class="evico">${st.icon.startsWith('i_')||st.icon==='truck'?img(st.icon):st.icon}</div>`;
   if(st.reward)h+=rewardHTML(st.reward);
+  if(st.levelup)h+=st.levelup;
   if(st.stamp)h+=`<div class="stamp ${st.stamp}">${{great:L("대성공!"),ok:L("성공"),fail:L("실패…")}[st.stamp]}</div>`;
   if(st.coin)h+=`<div class="coinpop">🪙</div>`;
   if(st.spark)h+=Array.from({length:6},(_,i)=>`<span class="sparkle" style="left:${rand(10,85)}%;top:${rand(10,60)}%;animation-delay:${i*.25}s">${st.spark}</span>`).join('');
@@ -2678,7 +2723,7 @@ function sceneHTML(st={}){
 function wait(ms){if(UI.skip||UI.speed===0)return Promise.resolve();return new Promise(r=>setTimeout(r,ms))}
 // 대사 한 장면: choices가 있으면 고른 번호를 돌려줘요
 function say(stage,who,text,{fx=null,choices=null,btn=L("다음"),auto=0,note=''}={}){
-  $('#scene').innerHTML=sceneHTML(stage);if(stage.stamp)sfx(stage.stamp);if(stage.reward)sfx('r'+bestGrade(stage.reward));if(stage.coin)setTimeout(()=>sfx('coin'),380);
+  $('#scene').innerHTML=sceneHTML(stage);if(stage.stamp)sfx(stage.stamp);if(stage.reward)sfx('r'+bestGrade(stage.reward));if(stage.levelup)sfx('up');if(stage.coin)setTimeout(()=>sfx('coin'),380);
   const box=$('#tbox');
   box.innerHTML=`${who?`<div class="who2">${who}</div>`:''}<p>${text}</p>${fx?chipsHTML(fx):''}${note?`<p class="hint">${note}</p>`:''}
    ${choices?`<div class="choices">${choices.map((c,i)=>`<button data-i="${i}" ${c.dis?'disabled':''} ${c.need?'data-need':''}>${c.t}${c.s?`<small>${c.s}</small>`:''}</button>`).join('')}</div>`:`<div class="row" style="justify-content:flex-end"><button class="btn" data-i="0">${btn}</button></div>`}`;
@@ -2765,12 +2810,14 @@ async function runWeek(){
   const sum={};for(const k of [...Object.keys(G),...Object.keys(M),'coin'])if(acc.d[k])sum[k]=acc.d[k];
   await say({bg:'room',actor:standSprite(),banner:L("이번 주 정리")},L("{0}의 한 주",[S.name]),acc.log.join(' · '),{fx:sum});
   addLog(L("한 주 일정: {0}",[acc.log.map(l=>l.slice(l.indexOf(' ')+1)).join(', ')]));
+  const lvu=await levelUps();
   await weekEvents();
   S.week++;S.wf={};
   if(S.fate.rich&&Math.random()<.35){S.coin+=rand(5,15)}
   save();
   if(S.week>=WEEKS){await ending();UI.busy=false;return}
   thClose();UI.busy=false;roomSig='';vilSig='';render();
+  if(lvu&&S.week%16!==0){setTimeout(()=>{sfx('up');tempSprite('p_cheer',2600);heroClass('hop',1000);bubble(L("{0} Lv.{1}! 한 뼘 더 자랐어요",[G[lvu.k].n,lvu.lv]),3200);for(let i=0;i<5;i++)setTimeout(()=>heart(['✨','⭐','💫'][i%3],UI.pos[0]+rand(-12,12),UI.pos[1]-heroH()*(.4+Math.random()*.6)),i*180)},450)}
   if(S.week%16===0)sfx('up'),tempSprite('p_cheer',2500),bubble(L("{0}살이 되었어요!",[age()]),3000);
 }
 
@@ -2864,11 +2911,11 @@ const GUIDE=[
  {t:L("「탐험」을 한 번 다녀와요"),sheet:'explore',sel2:'#sheetB .stg:not(:disabled)',sel:'[data-tab=explore]'},
  {t:L("옆으로 넘겨 마을 사람과 이야기해 보세요"),vil:1,sel:'#vworld .npc:not(.truck)'},
 ];
-function gIdx(){if(!S)return 99;if(S.guide===undefined)S.guide=S.week>0?99:0;return S.guide}
+function gIdx(){if(!S)return 99;lvSync();if(S.guide===undefined)S.guide=S.week>0?99:0;return S.guide}
 function guideOn(){return gIdx()<GUIDE.length}
 function guideDone(i){
   if(!S||gIdx()!==i)return;S.guide++;const last=S.guide>=GUIDE.length;const c=last?20:5;S.coin+=c;save();
-  setTimeout(()=>{sfx('coin');toast(last?L("🎉 길잡이 끝! 이제 마음껏 키워 보세요. 엽전 +{0}",[c]):L("✔ 길잡이 {0}/{1} 완료! 엽전 +{2}",[i+1,GUIDE.length,c]),2600)},120);
+  setTimeout(()=>{sfx('coin');if(last)setTimeout(()=>{if($('#pop').hidden&&$('#th').hidden)roadmapPop()},2800);toast(last?L("🎉 길잡이 끝! 이제 마음껏 키워 보세요. 엽전 +{0}",[c]):L("✔ 길잡이 {0}/{1} 완료! 엽전 +{2}",[i+1,GUIDE.length,c]),2600)},120);
   if(UI.busy)return;render();
 }
 function guideTarget(){
@@ -2897,6 +2944,42 @@ function rewardHTML(list){
   return `<div class="rwd rw${b}"><div class="rays"></div><div class="rwt">${title}</div><div class="rwc">${cards}</div></div>`;
 }
 function rewardLine(list){return pick({c:[L("주머니에 쏙! 오늘도 알찬 하루예요."),L("이건 내 보물 상자에 넣어야지!")],u:[L("눈이 반짝반짝! 큰스님께 자랑해야지."),L("보리한테 보여 주면 깜짝 놀라겠다!")],r:[L("심장이 콩닥콩닥… 이건 진짜 보물이에요!"),L("손바닥 위에서 빛이 나요! 꿈인가 봐요.")],l:[L("어, 어, 어?! 손이 떨려서 놓칠 뻔했어요!!"),L("산신령님이 주신 걸까요?! 두 손으로 꼭 쥐었어요.")]}[bestGrade(list)])}
+
+/* ================= 앞으로 열릴 것 (콘텐츠 청사진) ================= */
+function nextWeek(f){for(let w=S.week;w<WEEKS;w++)if(f(w))return w;return -1}
+function inWeeks(w){const n=w-S.week;return n<=0?L("이번 주"):L("{0}주 뒤",[n])}
+function roadmap(){
+  const R=[];const timed=(ic,t,w,d)=>{if(w>=0)R.push({ic,t,d,w,when:inWeeks(w)})};
+  timed('🏮',L("부처님 오신 날 연등 축제"),nextWeek(w=>w%16===3),L("봄 1~3주에 연등을 만들어 두면 축제가 더 환해져요"));
+  timed('🎒',L("방물장수"),nextWeek(w=>w%16===9),L("운명을 바꾸는 물건을 팔아요"));
+  timed('🎂',L("생일"),nextWeek(w=>Math.floor(w%16/4)===bSeason()&&w%4+1===bWeek()),L("큰스님이 미역국을 끓여 주세요"));
+  timed('🌸',L("{0}살 생일잔치와 새 모습",[Math.min(13,age()+1)]),nextWeek(w=>w>S.week&&w%16===0),L("나이를 먹으면 키도 크고 모습도 바뀌어요"));
+  timed('🪷',L("13살 엔딩"),WEEKS,L("자란 모습에 따라 성장 엔딩과 엄마 이야기 엔딩을 만나요"));
+  const lock=(ic,t,cond,d)=>R.push({ic,t,d,when:cond,w:900});
+  if(age()<7)lock('🙏',L("큰스님께 엄마 소식 여쭙기"),L("7살부터"),L("마을의 큰스님에게 물어볼 수 있어요"));
+  if(S.gotLetters<1)lock('💌',L("엄마의 첫 편지"),L("8살 · 엄마 이야기 28 이상"),L("창가 기도·편지 쓰기로 엄마 이야기를 키워요 (지금 {0})",[Math.round(S.mom)]));
+  if(age()<9&&!S.fate.map)lock('🗺',L("특별한 장소 탐험"),L("9살부터"),L("오래된 탑, 비밀의 연못… 방물장수의 보물 지도가 있으면 더 일찍 가요"));
+  const nr=ROOMS[S.room+1];if(nr)lock('🏠',L("방 꾸미기 「{0}」",[nr.n]),L("엽전 {0}/{1}",[S.coin,nr.cost]),nr.d);
+  for(const k of Object.keys(REL)){const got=S.story[k]||[];const t=STORY[k].find(x=>!got.includes(x[0]));if(t){lock('🤝',L("{0} 이야기 「{1}」",[REL[k].n,t[1]]),L("인연 {0}/{1}",[Math.round(S.rel[k]),t[0]]),S.rel[k]>=t[0]?L("지금 마을에서 들을 수 있어요!"):L("이야기 나누기·선물로 친해져요"));break}}
+  return R.sort((a,b)=>a.w-b.w);
+}
+function roadmapHTML(){return `<div class="list">${roadmap().map(r=>`<div class="item"><div class="ic">${r.ic}</div><div class="tx"><b>${r.t}</b><small>${r.d}</small></div><span class="pill" style="white-space:normal;text-align:center">${r.when}</span></div>`).join('')}</div>`}
+function roadmapPop(){popup(`<h2>🗺 ${L("앞으로 열릴 것")}</h2><p class="hint">${L("다가오는 행사와 아직 잠긴 이야기예요. 조건을 채우면 하나씩 열려요.")}</p>${roadmapHTML()}`)}
+function questNext(){const r=roadmap().filter(x=>x.w<900)[0];if(!r)return '';return `<span>🗺 <b>${L("다음")}</b> · ${r.ic} ${r.t}</span><b>${r.when} ›</b>`}
+/* ================= 성장 단계 업 (자란 순간을 크게 보여 줘요) ================= */
+const GIC={su:'🙏',no:'🧹',gw:'🤝',ja:'🪁'};
+const GCOL={su:'rgba(140,118,220,.9)',no:'rgba(214,140,70,.9)',gw:'rgba(230,120,160,.9)',ja:'rgba(80,180,140,.9)'};
+function glv(k){return Math.floor(S.g[k]/10)}
+function lvSync(){if(!S.lv){S.lv={};for(const k in G)S.lv[k]=glv(k)}}
+async function levelUps(){
+  lvSync();const ups=Object.keys(G).filter(k=>glv(k)>S.lv[k]);if(!ups.length)return null;
+  for(const k of ups)S.lv[k]=glv(k);
+  const top=ups.sort((a,b)=>S.g[b]-S.g[a])[0];
+  const cards=ups.map((k,i)=>`<div class="rcard" style="border-color:${G[k].c};animation-delay:${.25+i*.2}s"><div class="ri">${GIC[k]}</div><b>${G[k].n} Lv.${glv(k)}</b><small>${G[k].d}</small></div>`).join('');
+  const line=pick({su:[L("마음이 고요~해졌어요. 파리가 코에 앉아도 참을 수 있어요!"),L("경전 한 줄이 이제 술술 읽혀요!")],no:[L("빗자루질 속도가 두 배! 낙엽이 저절로 모이는 것 같아요."),L("팔뚝에 알통이… 생긴 것 같기도 해요!")],gw:[L("마을 사람들이 이름을 불러 줘요. 인기 스님이 됐어요!"),L("보리가 \"너랑 노는 게 제일 좋아!\" 했어요.")],ja:[L("뒷산의 비밀 길을 하나 더 알게 됐어요!"),L("구름 모양만 봐도 내일 날씨를 맞혀요!")]}[top]);
+  await say({bg:'room',actor:'p_cheer',banner:L("✨ 성장 단계 업!"),levelup:`<div class="rwd" style="--rc:${GCOL[top]}"><div class="rays"></div><div class="rwt">${L("{0} Lv.{1} 달성!",[G[top].n,glv(top)])}</div><div class="rwc">${cards}</div></div>`},S.name,line,{btn:L("좋아요!")});
+  return {k:top,lv:glv(top)};
+}
 
 /* ================= 탐험 ================= */
 async function explore(i){
@@ -3081,7 +3164,7 @@ document.addEventListener('click',e=>{
   if(t.id==='gear'){settingsPop();
     return}
 });
-$('#quest').addEventListener('click',()=>{if(S&&!guideOn()&&(S.week%3===2||S.week%16===9))goPage(1)});
+$('#quest').addEventListener('click',()=>{if(S&&$('#quest').dataset.road){roadmapPop();return}if(S&&!guideOn()&&(S.week%3===2||S.week%16===9))goPage(1)});
 $('#pop').addEventListener('click',e=>{if(e.target.id==='pop')closePop()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#pop').hidden)closePop()});
 $('#pages').addEventListener('scroll',()=>{const p=$('#pages');const i=Math.round(p.scrollLeft/p.clientWidth);if(i!==UI.page){UI.page=i;setTimeout(guideMark,50);$('#dots').innerHTML=[0,1,2].map(j=>`<i ${i===j?'data-on':''}></i>`).join('');if(i===1)placeVil(true);if(i===2&&window.sanRender)sanRender()}},{passive:true});
